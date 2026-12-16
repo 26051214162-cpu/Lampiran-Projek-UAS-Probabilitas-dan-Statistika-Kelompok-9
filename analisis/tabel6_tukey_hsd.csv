@@ -1,0 +1,4 @@
+group1,group2,meandiff,p-adj,lower,upper,reject
+CoT,few-shot,30.5882,0.0,25.4277,35.7487,True
+CoT,zero-shot,18.2353,0.0,13.0748,23.3958,True
+few-shot,zero-shot,-12.3529,0.0,-17.5134,-7.1924,True

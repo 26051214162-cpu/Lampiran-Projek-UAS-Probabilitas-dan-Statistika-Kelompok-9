@@ -1,0 +1,52 @@
+======================================================================
+RINGKASAN HASIL ANALISIS DESAIN FAKTORIAL (UNTUK MENGISI ARTIKEL)
+======================================================================
+Jumlah total observasi : 102 unit percobaan
+R-squared model        : 0.8914
+
+--- 1. STATISTIK DESKRIPTIF (TABEL 3) ---
+teknik_prompting bahasa_instruksi  n    rerata       sd  minimum  maksimum
+       zero-shot               ID 17 76.323529 5.384994     70.0      85.0
+       zero-shot               EN 17 78.823529 4.769503     72.5      87.5
+        few-shot               ID 17 90.294118 4.228101     82.5      97.5
+        few-shot               EN 17 89.558824 3.669479     82.5      95.0
+             CoT               ID 17 71.764706 6.359338     57.5      80.0
+             CoT               EN 17 46.911765 6.283001     37.5      60.0
+
+--- 2. UJI ASUMSI (TABEL 4) ---
+                    Uji  Statistik        p           Keputusan
+Shapiro-Wilk (residual)   0.990157 0.664183  Normal (terpenuhi)
+         Levene (6 sel)   1.476575 0.204609 Homogen (terpenuhi)
+
+--- 3. ANOVA FAKTORIAL TIPE II (TABEL 5) ---
+                                               sum_sq    df           F        PR(>F)    eta_sq  partial_eta_sq
+C(teknik_prompting)                      16101.960784   2.0  296.345080  8.392146e-42  0.670414        0.860605
+C(bahasa_instruksi)                       1510.355392   1.0   55.594023  3.948498e-11  0.062884        0.366730
+C(teknik_prompting):C(bahasa_instruksi)   3797.549020   2.0   69.891176  1.855569e-19  0.158113        0.592845
+Residual                                  2608.088235  96.0         NaN           NaN       NaN             NaN
+
+Efek A (Teknik) : F(2, 96) = 296.3451, p = 0.0000, eta^2 = 0.6704 (besar), partial_eta^2 = 0.8606
+Efek B (Bahasa) : F(1, 96) = 55.5940, p = 0.0000, eta^2 = 0.0629 (sedang), partial_eta^2 = 0.3667
+Interaksi A x B : F(2, 96) = 69.8912, p = 0.0000, eta^2 = 0.1581 (besar), partial_eta^2 = 0.5928
+
+--- 4. UJI LANJUT TUKEY HSD (TABEL 6) ---
+  group1    group2  meandiff  p-adj    lower   upper  reject
+     CoT  few-shot   30.5882    0.0  25.4277 35.7487    True
+     CoT zero-shot   18.2353    0.0  13.0748 23.3958    True
+few-shot zero-shot  -12.3529    0.0 -17.5134 -7.1924    True
+
+--- 5. SIMPLE EFFECTS BAHASA PER TEKNIK (BONFERRONI + COHEN'S D) ---
+teknik_prompting  rerata_ID  rerata_EN  selisih_ID_minus_EN    t_stat        p_raw  p_bonferroni  cohens_d        keputusan
+       zero-shot  76.323529  78.823529            -2.500000 -1.432929 1.615762e-01  4.847285e-01 -0.491491 Tidak signifikan
+        few-shot  90.294118  89.558824             0.735294  0.541530 5.918928e-01  1.000000e+00  0.185743 Tidak signifikan
+             CoT  71.764706  46.911765            24.852941 11.462568 7.261334e-13  2.178400e-12  3.931628       Signifikan
+
+--- 6. KOMBINASI TERBAIK ---
+Kombinasi tertinggi : few-shot + Bahasa ID (Rerata = 90.29%, SD = 4.23%)
+
+--- 7. SENSITIVITAS ANOVA (TRANSFORMASI ARCSIN-AKAR) ---
+                                           sum_sq    df           F        PR(>F)
+C(teknik_prompting)                      2.337908   2.0  264.819941  8.422612e-40
+C(bahasa_instruksi)                      0.169296   1.0   38.353133  1.460660e-08
+C(teknik_prompting):C(bahasa_instruksi)  0.407944   2.0   46.208682  8.774348e-15
+Residual                                 0.423758  96.0         NaN           NaN

@@ -1,0 +1,21 @@
+                        Generalized Linear Model Regression Results                         
+============================================================================================
+Dep. Variable:     ['jumlah_benar', 'jumlah_salah']   No. Observations:                  102
+Model:                                          GLM   Df Residuals:                       96
+Model Family:                              Binomial   Df Model:                            5
+Link Function:                                Logit   Scale:                          1.0000
+Method:                                        IRLS   Log-Likelihood:                -217.97
+Date:                              Wed, 16 Dec 2026   Deviance:                       66.064
+Time:                                      05:41:15   Pearson chi2:                     64.2
+No. Iterations:                                   5   Pseudo R-squ. (CS):             0.9877
+Covariance Type:                          nonrobust                                         
+=============================================================================================================================
+                                                                coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------------------------
+Intercept                                                     1.1705      0.090     12.975      0.000       0.994       1.347
+C(teknik_prompting)[T.few-shot]                               1.0598      0.158      6.714      0.000       0.750       1.369
+C(teknik_prompting)[T.CoT]                                   -0.2377      0.124     -1.916      0.055      -0.481       0.006
+C(bahasa_instruksi)[T.EN]                                     0.1438      0.130      1.105      0.269      -0.111       0.399
+C(teknik_prompting)[T.few-shot]:C(bahasa_instruksi)[T.EN]    -0.2250      0.222     -1.012      0.312      -0.661       0.211
+C(teknik_prompting)[T.CoT]:C(bahasa_instruksi)[T.EN]         -1.2003      0.174     -6.917      0.000      -1.540      -0.860
+=============================================================================================================================

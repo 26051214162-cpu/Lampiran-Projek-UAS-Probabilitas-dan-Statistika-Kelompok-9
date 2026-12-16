@@ -1,0 +1,25 @@
+{
+  "random_seed": 2026,
+  "examples": [
+    {
+      "msg_id": 230,
+      "teks": "Selamat! Anda berhak membeli PAKET PAS untuk Nelpon, SMS, Internetan, Video, dan NSP. Pilih paketnya MULAI Rp500 di *100*999#, hanya berlaku HARI INI! Info: 188",
+      "label": "SCAM"
+    },
+    {
+      "msg_id": 991,
+      "teks": "Gunakan Grab dan nikmati 75% diskon untuk 10x bagi pengguna baru. Masukkan kode COBAGRABCAR sekarang juga dan ajak teman-temanmu keliling bandung tanp",
+      "label": "SCAM"
+    },
+    {
+      "msg_id": 408,
+      "teks": "Ada nya instagram",
+      "label": "NOT_SCAM"
+    },
+    {
+      "msg_id": 721,
+      "teks": "ya nggk jd masalh, toh model bisa diload dicontroler mana aja kan?",
+      "label": "NOT_SCAM"
+    }
+  ]
+}

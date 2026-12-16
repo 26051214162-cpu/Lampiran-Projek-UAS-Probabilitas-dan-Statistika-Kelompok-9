@@ -1,0 +1,75 @@
+{
+  "judul_penelitian": "Pengaruh Teknik Prompting dan Bahasa Instruksi terhadap Akurasi LLM dalam Mengklasifikasikan Pesan Penipuan Berbahasa Indonesia: Analisis Desain Faktorial",
+  "desain_eksperimen": {
+    "jenis": "Desain Faktorial 3 x 2 (Rancangan Acak Lengkap Seimbang)",
+    "faktor_A": {
+      "nama": "teknik_prompting",
+      "jumlah_level": 3,
+      "level": [
+        "zero-shot",
+        "few-shot",
+        "CoT"
+      ]
+    },
+    "faktor_B": {
+      "nama": "bahasa_instruksi",
+      "jumlah_level": 2,
+      "level": [
+        "ID",
+        "EN"
+      ]
+    },
+    "replikasi_per_kombinasi": 17,
+    "total_unit_percobaan": 102,
+    "urutan_eksekusi": "diacak (randomized)"
+  },
+  "pengambilan_sampel": {
+    "dataset_sumber": "Dataset SMS Spam Indonesia (Steward, 2024) - Kaggle",
+    "url_dataset": "https://www.kaggle.com/datasets/bobsteward/dataset-sms-spam-indonesia",
+    "pemetaan_label": {
+      "0": "NOT_SCAM",
+      "1": "SCAM",
+      "2": "NOT_SCAM"
+    },
+    "jumlah_contoh_fewshot": 4,
+    "komposisi_fewshot": {
+      "SCAM": 2,
+      "NOT_SCAM": 2
+    },
+    "pesan_per_run": 40,
+    "komposisi_per_run": {
+      "SCAM": 20,
+      "NOT_SCAM": 20
+    },
+    "total_panggilan_llm": 4080
+  },
+  "kontrol_lingkungan": {
+    "provider": "ollama",
+    "model_llm": "qwen2.5:7b",
+    "temperature": 0.0,
+    "max_tokens_zero_few": 16,
+    "max_tokens_cot": 256,
+    "token_label_valid": [
+      "SCAM",
+      "NOT_SCAM"
+    ],
+    "penanganan_format_tidak_valid": "dihitung_salah_dan_dilaporkan",
+    "random_seed": 2026
+  },
+  "analisis_statistik": {
+    "alpha": 0.05,
+    "tipe_anova": 2,
+    "uji_asumsi": [
+      "Shapiro-Wilk (residual)",
+      "Levene (6 sel)"
+    ],
+    "uji_lanjut": [
+      "Tukey HSD (faktor A)",
+      "Simple Effects + Bonferroni + Cohen's d (jika interaksi signifikan)"
+    ],
+    "analisis_sensitivitas": [
+      "Transformasi arcsin-akar",
+      "Binomial GLM"
+    ]
+  }
+}
